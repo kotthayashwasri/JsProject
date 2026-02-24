@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift suggestions | ArtistryHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-artistry sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="art index.html">ArtistryHub</a>
+      <div class="dropdown me-3">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" id="categoriesDropdown">Categories</button>
+        <ul class="dropdown-menu" id="categoryMenu" aria-labelledby="categoriesDropdown"></ul>
+      </div>
+      <div class="nav-search position-relative flex-grow-1 mx-3">
+        <form class="d-flex" onsubmit="event.preventDefault(); handleSearch();">
+          <input class="form-control" id="searchInput" placeholder="Search for anything" aria-label="Search" />
+          <button type="submit" class="btn-search"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link" href="best-of.html">Best of ArtistryHub</a></li>
+        <li class="nav-item"><a class="nav-link" href="how-it-works.html">How it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="sell.html">Sell on ArtistryHub</a></li>
+        <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 ms-3">
+        <a href="#" class="nav-icon" data-bs-toggle="modal" data-bs-target="#signInModal" title="Sign in"><i class="bi bi-person fs-5"></i></a>
+        <span class="nav-icon" title="India"><img src="https://flagcdn.com/w20/in.png" alt="India" style="width:24px;height:18px;" /></span>
+        <a href="gifts.html" class="nav-icon" title="Gift ideas"><i class="bi bi-gift fs-5"></i></a>
+        <a href="wishlist.html" class="nav-icon position-relative" title="Wishlist"><i class="bi bi-heart fs-5"></i><span class="badge bg-danger cart-badge position-absolute top-0 start-100 translate-middle" id="wishlistCount">0</span></a>
+        <a href="cart.html" class="nav-icon position-relative" title="Cart"><i class="bi bi-cart fs-5"></i><span class="badge bg-danger cart-badge position-absolute top-0 start-100 translate-middle" id="cartCount">0</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="gift-hero container my-4">
+    <h1 class="mb-2">Gift suggestions</h1>
+    <p class="text-muted mb-0">Handpicked gifts for every occasion – all in Indian Rupees (₹).</p>
+  </section>
+
+  <div class="container my-4">
+    <h2 class="section-title">Popular gifts</h2>
+    <div id="productGrid"></div>
+  </div>
+
+ <footer class="bg-light mt-5 border-top">
+  <div class="container py-5">
+    <div class="row g-4">
+
+      <!-- About -->
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3">ArtistryHub</h5>
+        <p class="text-muted small">
+          ArtistryHub is a creative marketplace for handmade, vintage, and unique products.
+          Supporting independent makers across India.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3">
+        <h6 class="fw-bold mb-3">Quick Links</h6>
+        <ul class="list-unstyled small">
+          <li><a href="art index.html" class="text-decoration-none text-muted">Home</a></li>
+          <li><a href="best-of.html" class="text-decoration-none text-muted">Best Of</a></li>
+          <li><a href="gifts.html" class="text-decoration-none text-muted">Gifts</a></li>
+          <li><a href="sell.html" class="text-decoration-none text-muted">Sell on ArtistryHub</a></li>
+          <li><a href="help.html" class="text-decoration-none text-muted">Help</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold mb-3">Contact</h6>
+        <p class="small text-muted mb-1"><i class="bi bi-envelope"></i> support@artistryhub.com</p>
+        <p class="small text-muted mb-1"><i class="bi bi-telephone"></i> +91 98765 43210</p>
+        <p class="small text-muted mb-0"><i class="bi bi-geo-alt"></i> Hyderabad, India</p>
+      </div>
+
+      <!-- Social -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3">Follow Us</h6>
+        <div class="d-flex gap-3 fs-5">
+          <a href="#" class="text-muted"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-muted"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-muted"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="text-muted"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="my-4" />
+
+    <div class="text-center small text-muted">
+      © 2026 ArtistryHub. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+  <div class="modal fade" id="signInModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Sign in to ArtistryHub</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="signInForm">
+            <div class="mb-3">
+              <label for="signInEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="signInEmail" placeholder="your@email.com" required />
+            </div>
+            <div class="mb-3">
+              <label for="signInPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="signInPassword" placeholder="Password" required />
+            </div>
+            <button type="submit" class="btn btn-primary-artistry w-100">Sign in</button>
+          </form>
+          <p class="text-center text-muted small mt-3 mb-0">Don't have an account? <a href="#">Register</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (categories && categories.length) {
+        const menu = document.getElementById('categoryMenu');
+        menu.innerHTML = categories.map(c => `<li><a class="dropdown-item" href="category.html?cat=${encodeURIComponent(c)}">${c}</a></li>`).join('');
+      }
+      const list = getProductsByCategory('Gifts');
+      renderProducts(list, document.getElementById('productGrid'));
+      updateCartCount();
+      updateWishlistCount();
+      document.getElementById('signInForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Sign in – connect to your backend.');
+        bootstrap.Modal.getInstance(document.getElementById('signInModal')).hide();
+      });
+    });
+  </script>
+</body>
+</html>

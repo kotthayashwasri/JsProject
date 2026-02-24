@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtistryHub | Handmade & Creative Marketplace</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-artistry sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="art index.html">ArtistryHub</a>
+
+      <div class="dropdown me-3">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" id="categoriesDropdown">Categories</button>
+        <ul class="dropdown-menu" id="categoryMenu" aria-labelledby="categoriesDropdown"></ul>
+      </div>
+
+      <div class="nav-search position-relative flex-grow-1 mx-3">
+        <form class="d-flex" onsubmit="event.preventDefault(); handleSearch();">
+          <input class="form-control" id="searchInput" placeholder="Search for anything" aria-label="Search" />
+          <button type="submit" class="btn-search"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link" href="best-of.html">Best of ArtistryHub</a></li>
+        <li class="nav-item"><a class="nav-link" href="how-it-works.html">How it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="sell.html">Sell on ArtistryHub</a></li>
+        <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2 ms-3">
+        <a href="#" class="nav-icon" data-bs-toggle="modal" data-bs-target="#signInModal" title="Sign in"><i class="bi bi-person fs-5"></i></a>
+        <span class="nav-icon" title="India"><img src="https://flagcdn.com/w20/in.png" alt="India" style="width:24px;height:18px;" /></span>
+        <a href="gifts.html" class="nav-icon" title="Gift ideas"><i class="bi bi-gift fs-5"></i></a>
+        <a href="wishlist.html" class="nav-icon position-relative" title="Wishlist"><i class="bi bi-heart fs-5"></i><span class="badge bg-danger cart-badge position-absolute top-0 start-100 translate-middle" id="wishlistCount">0</span></a>
+        <a href="cart.html" class="nav-icon position-relative" title="Cart"><i class="bi bi-cart fs-5"></i><span class="badge bg-danger cart-badge position-absolute top-0 start-100 translate-middle" id="cartCount">0</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-4">g
+          <div class="hero-card card">
+            <div class="card-img-wrap"><img src="https://media.istockphoto.com/id/1011949930/photo/rustic-holiday-background-with-christmas-tree.jpg?s=612x612&w=is&k=20&c=ArHOdq3dWrx6X4ArAm4Ukv0fUDufnkFsCm7K3KEsgoM=" alt="Gifts" /></div>
+            <div class="card-body">
+              <h5 class="card-title">How to plan a special day for kids</h5>
+              <a href="gifts.html" class="btn btn-shop">Shop our favorites</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="hero-card card">
+            <div class="card-img-wrap"><img src="https://images.stockcake.com/public/e/b/f/ebf53fdb-61dc-4d94-8d76-78914172c92d_large/sparkling-jewelry-display-stockcake.jpg" alt="Jewellery" /></div>
+            <div class="card-body">
+              <h5 class="card-title">ArtistryHub special gifts</h5>
+              <a href="gifts.html" class="btn btn-shop">Shop now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="hero-card card">
+            <div class="card-img-wrap"><img src="https://www.remotelands.com/travelogues/app/uploads/2021/07/Contemporary-Art-in-Asia-1-2560x1280.jpg" alt="Art" /></div>
+            <div class="card-body">
+              <h5 class="card-title">Everything we love for you</h5>
+              <a href="category.html?cat=Art%20%26%20Collectibles" class="btn btn-shop">Shop now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DISCOVER SECTION ================= -->
+  <section class="container my-4">
+    <h2 class="section-title">Discover our best of 2026</h2>
+    <div class="product-scroll" id="discoverScroll"></div>
+  </section>
+
+  <!-- ================= GIFTS SECTION ================= -->
+  <section class="container my-4">
+    <h2 class="section-title">ArtistryHub special gifts</h2>
+    <div class="product-scroll" id="giftsScroll"></div>
+  </section>
+
+  <!-- ================= SHOP ROW ================= -->
+  <section class="container my-4">
+    <div class="row g-2 shop-row">
+      <div class="col"><a href="category.html?cat=Bath%20%26%20Beauty" class="shop-tile"><i class="bi bi-droplet"></i><br />Bath & Body</a></div>
+      <div class="col"><a href="category.html?cat=Home%20%26%20Living" class="shop-tile"><i class="bi bi-house"></i><br />Home Decor</a></div>
+      <div class="col"><a href="category.html?cat=Electronics%20%26%20Accessories" class="shop-tile"><i class="bi bi-speaker"></i><br />Electronics</a></div>
+      <div class="col"><a href="gifts.html" class="shop-tile"><i class="bi bi-gift"></i><br />Gifts</a></div>
+      <div class="col"><a href="category.html?cat=Jewellery" class="shop-tile"><i class="bi bi-gem"></i><br />Jewellery</a></div>
+    </div>
+  </section>
+
+  <!-- ================= TODAY'S DEALS ================= -->
+  <section class="container my-4 deals-section">
+    <h2 class="section-title"><i class="bi bi-emoji-smile"></i> Today's big deals</h2>
+    <div class="product-scroll" id="dealsScroll"></div>
+  </section>
+
+  <!-- ================= CRAFT SUPPLIES ================= -->
+  <section class="container my-4">
+    <h2 class="section-title">The Craft Supplies Guide</h2>
+    <p><a href="category.html?cat=Craft%20Supplies%20%26%20Tools">Shop unique ideas</a></p>
+    <div class="row g-3">
+      <div class="col-6 col-md-4"><a href="category.html?cat=Craft%20Supplies%20%26%20Tools"><img src="https://m.media-amazon.com/images/I/91E3gnW-jsL.jpg" class="img-fluid rounded" alt="Craft" style="height:180px;object-fit:cover;width:100%;" /></a></div>
+      <div class="col-6 col-md-4"><a href="category.html?cat=Art%20%26%20Collectibles"><img src="https://artfactory.in/public/product_pictures/CP-ZO-511.jpg" class="img-fluid rounded" alt="Art" style="height:180px;object-fit:cover;width:100%;" /></a></div>
+      <div class="col-6 col-md-4"><a href="category.html?cat=Jewellery"><img src="https://i.ytimg.com/vi/kYOP52BUZTI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBSMYJMdceDymQViZCv_15RH-WpCg" class="img-fluid rounded" alt="Jewellery" style="height:180px;object-fit:cover;width:100%;" /></a></div>
+      <div class="col-6 col-md-4"><a href="category.html?cat=Clothing"><img src="https://media.istockphoto.com/id/653003428/photo/fashionable-clothes-in-a-boutique-store-in-london.jpg?s=612x612&w=0&k=20&c=UafU4a4xSbepJow4kvNu0q-LD4hFUoli7q3fvwkp79s=" class="img-fluid rounded" alt="Clothing" style="height:180px;object-fit:cover;width:100%;" /></a></div>
+      <div class="col-6 col-md-4"><a href="category.html?cat=Home%20%26%20Living"><img src="https://www.decorpot.com/images/500618969Living-Room-Furniture-Essentials_Main.jpg" class="img-fluid rounded" alt="Home" style="height:180px;object-fit:cover;width:100%;" /></a></div>
+      <div class="col-6 col-md-4"><a href=""><img src="https://storio.in/cdn/shop/files/41GynUOtS8L.jpg?v=1712374436" class="img-fluid rounded" alt="Toys" style="height:180px;object-fit:cover;width:100%;" /></a></div>
+    </div>
+  </section>
+
+  <!-- ================= SAVE NOW ================= -->
+  <section class="container my-4">
+    <h2 class="section-title">Save now on standout styles</h2>
+    <div class="product-scroll" id="saveScroll"></div>
+  </section>
+
+  <!-- ================= DISCOVER SHOPS INDIA ================= -->
+  <section class="container my-4">
+    <h2 class="section-title">Discover shops in India</h2>
+    <a href="category.html?cat=Gifts" class="btn btn-outline-primary mb-3">Shop from local makers</a>
+    <div class="row g-3">
+      <div class="col-md-4"><img src="https://www.theflashpacker.net/wp-content/uploads/2020/11/gifts.jpg" class="img-fluid rounded" alt="Local" style="height:220px;object-fit:cover;width:100%;" /></div>
+      <div class="col-md-4"><img src="https://eng.smania.it/wp-content/uploads/2019/05/Smania-arredare-soggiorno-lusso.jpg" class="img-fluid rounded" alt="Handmade" style="height:220px;object-fit:cover;width:100%;" /></div>
+      <div class="col-md-4"><img src="https://thumbs.dreamstime.com/b/elegant-diamond-ring-large-solitaire-pave-band-showcased-dark-silky-fabric-radiant-light-reflections-ideal-luxury-387049852.jpg" class="img-fluid rounded" alt="Artisan" style="height:220px;object-fit:cover;width:100%;" /></div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="mt-5">
+  <div class="container py-5">
+    <div class="row g-4">
+
+      <!-- About -->
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3">ArtistryHub</h5>
+        <p class="text-muted small">
+          ArtistryHub is a creative marketplace for handmade, vintage, and unique products.
+          Supporting independent makers across India.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3">
+        <h6 class="fw-bold mb-3">Quick Links</h6>
+        <ul class="list-unstyled small">
+          <li><a href="art index.html" class="text-decoration-none text-muted">Home</a></li>
+          <li><a href="best-of.html" class="text-decoration-none text-muted">Best Of</a></li>
+          <li><a href="gifts.html" class="text-decoration-none text-muted">Gifts</a></li>
+          <li><a href="sell.html" class="text-decoration-none text-muted">Sell on ArtistryHub</a></li>
+          <li><a href="help.html" class="text-decoration-none text-muted">Help</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold mb-3">Contact</h6>
+        <p class="small text-muted mb-1"><i class="bi bi-envelope"></i> support@artistryhub.com</p>
+        <p class="small text-muted mb-1"><i class="bi bi-telephone"></i> +91 98765 43210</p>
+        <p class="small text-muted mb-0"><i class="bi bi-geo-alt"></i> Hyderabad, India</p>
+      </div>
+
+      <!-- Social -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3">Follow Us</h6>
+        <div class="d-flex gap-3 fs-5">
+          <a href="#" class="text-muted"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-muted"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-muted"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="text-muted"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="my-4" />
+
+    <div class="text-center small text-muted">
+      © 2026 ArtistryHub. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+  <!-- ================= SIGN-IN MODAL ================= -->
+  <div class="modal fade" id="signInModal" tabindex="-1" aria-labelledby="signInModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="signInModalLabel">Sign in to ArtistryHub</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="signInForm">
+            <div class="mb-3">
+              <label for="signInEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="signInEmail" placeholder="your@email.com" required />
+            </div>
+            <div class="mb-3">
+              <label for="signInPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="signInPassword" placeholder="Password" required />
+            </div>
+            <button type="submit" class="btn btn-primary-artistry w-100">Sign in</button>
+          </form>
+          <p class="text-center text-muted small mt-3 mb-0">Don't have an account? <a href="#">Register</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Index page: populate category dropdown, hero sections, and product scrolls
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof categories !== 'undefined') {
+        const menu = document.getElementById('categoryMenu');
+        if (menu) {
+          menu.innerHTML = '';
+          categories.forEach(cat => {
+            const enc = encodeURIComponent(cat);
+            menu.innerHTML += `<li><a class="dropdown-item" href="category.html?cat=${enc}">${cat}</a></li>`;
+          });
+        }
+      }
+      if (typeof renderProductScroll !== 'undefined') {
+        const discover = document.getElementById('discoverScroll');
+        const giftsSection = document.getElementById('giftsScroll');
+        const deals = document.getElementById('dealsScroll');
+        const save = document.getElementById('saveScroll');
+        if (discover) renderProductScroll(products.slice(0, 10), discover);
+        if (giftsSection) renderProductScroll(products.filter(p => p.category === 'Gifts').slice(0, 10), giftsSection);
+        if (deals) renderProductScroll(products.slice(10, 22).map(p => ({ ...p, originalPrice: p.price + 200, discount: 'Upto 30% off' })), deals);
+        if (save) renderProductScroll(products.slice(30, 42).map(p => ({ ...p, discount: 'Upto 30% off' })), save);
+      }
+      if (typeof updateCartCount !== 'undefined') updateCartCount();
+      if (typeof updateWishlistCount !== 'undefined') updateWishlistCount();
+      const signInForm = document.getElementById('signInForm');
+      if (signInForm) {
+        signInForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('Sign in functionality – connect to your backend.');
+          bootstrap.Modal.getInstance(document.getElementById('signInModal')).hide();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
